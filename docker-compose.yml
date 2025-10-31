@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel_app
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: gestion_comptes_database
+      DB_USERNAME: basesecured
+      DB_PASSWORD: free123
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17
+    container_name: postgres_db
+    environment:
+      POSTGRES_DB: gestion_comptes_database
+      POSTGRES_USER: basesecured
+      POSTGRES_PASSWORD: free123
+    ports:
+      - "5434:5432"
